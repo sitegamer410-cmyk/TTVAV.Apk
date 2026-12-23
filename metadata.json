@@ -1,0 +1,6 @@
+{
+  "name": "TTVAV",
+  "description": "AI Story, Voice & 3D Video Creator with Bengali, English & Banglish support, cloud sync, and Guest Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

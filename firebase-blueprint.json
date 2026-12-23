@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and language preferences for a signed-in TTVAV creator.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "displayName": { "type": "string", "description": "Creator display name (1-80 chars)." },
+        "email": { "type": "string", "description": "Account email address (optional, PII)." },
+        "photoUrl": { "type": "string", "description": "Avatar photo URL (optional, max 600 chars)." },
+        "preferredLanguage": { "type": "string", "enum": ["BN", "EN", "BANGLISH"], "description": "UI language preference." },
+        "termsAccepted": { "type": "boolean", "description": "Whether Terms and Privacy Policy were accepted." },
+        "guestMigratedCount": { "type": "integer", "description": "Count of guest projects migrated to this account." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "termsAccepted", "createdAt", "updatedAt"]
+    },
+    "CreationProject": {
+      "title": "CreationProject",
+      "description": "User-owned AI story, voice script, or 3D video storyboard creation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Creation title (1-160 chars)." },
+        "type": { "type": "string", "enum": ["STORY", "VOICE", "VIDEO"], "description": "Creation module type." },
+        "language": { "type": "string", "enum": ["BN", "EN", "BANGLISH"], "description": "Language of generated content." },
+        "prompt": { "type": "string", "description": "User idea prompt (1-2000 chars)." },
+        "content": { "type": "string", "description": "Generated story, narration script, or storyboard summary (1-20000 chars)." },
+        "subtitle": { "type": "string", "description": "Short summary or subtitle line (optional, max 500 chars)." },
+        "voiceStyle": { "type": "string", "description": "Selected voice profile (optional, max 80 chars)." },
+        "ageGroup": { "type": "string", "description": "Selected age group (optional, max 40 chars)." },
+        "videoStyle": { "type": "string", "description": "Selected 3D video style (optional, max 80 chars)." },
+        "durationLabel": { "type": "string", "description": "Estimated duration label (optional, max 32 chars)." },
+        "scenePrompts": { "type": "array", "description": "Bounded list of up to 12 scene descriptions for 3D video." },
+        "favorite": { "type": "boolean", "description": "Whether the project is starred by the user." },
+        "source": { "type": "string", "enum": ["CLOUD", "MIGRATED_GUEST"], "description": "Origin of the project." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "type", "language", "prompt", "content", "favorite", "source", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private creator profile document isolated per authenticated UID."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CreationProject" },
+      "description": "Private AI creations subcollection owned exclusively by userId."
+    }
+  }
+}
